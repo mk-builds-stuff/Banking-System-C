@@ -168,6 +168,15 @@ Functions and types used:
 
 These are used to record account opening dates, transaction timestamps and validate dates of birth.
 
+### `stdlib.h` – `rand()` and `srand()`
+
+- `rand()` generates a pseudo-random integer between `0` and `RAND_MAX`.
+- `srand()` initializes the random number generator using a seed.
+- `srand((unsigned)time(NULL));` uses the current time as the seed, helping generate a different sequence of numbers across program runs.
+- The seed is initialized only once, at the beginning of `main()`.
+
+**In our project:** `rand()` is used to generate account numbers and transaction IDs. Each generated ID is checked against existing records to ensure uniqueness.
+
 ## 7. Compilation and Execution
 
 Compile the project using GCC:
