@@ -65,4 +65,23 @@ int main()
 						break;
 		}
 	}while(op!=0);
+	
+	//Freeing memory
+	CUST *temp;
+	TRAN *t, *tNext;
+
+	while(hptr!=NULL){
+   		temp=hptr;
+    	hptr=hptr->next;
+
+    	t=temp->transHead;
+
+    	while(t!=NULL){
+        	tNext=t->next;
+        	free(t);
+        	t=tNext;
+    	}
+
+    	free(temp);
+	}
 }

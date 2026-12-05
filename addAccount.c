@@ -60,9 +60,21 @@ void addAccount(CUST **ptr)
 		scanf(" %29[^\n]",new->name);
 	}while(!validateInput(new->name,FIELD_NAME));
 	
+	int ch;
 	do{
-		printf("Enter Address:\n");
-		scanf(" %199[^\n]",new->address);
+    	printf("Enter Address:\n");
+    	scanf(" %199[^\n]",new->address);
+
+    	ch=getchar();
+
+    	if(ch!='\n'){
+        	while(ch!='\n' && ch!=EOF)
+            	ch=getchar();
+
+        	printf("Address too long! Try again.\n");
+			new->address[0]='\0';
+        	continue;
+    	}
 	}while(!validateInput(new->address,FIELD_ADDRESS));
 	
 	do{
@@ -178,8 +190,11 @@ int createTransaction(CUST *ptr,CUST *custHead,TransType type)
 		float amount1;
 		new->type=DEPOSIT;
 		printf("Enter the Amount to be deposited:\n");
+
+		int ch1;
 		if(scanf("%f",&amount1)!=1){
     		printf("Invalid amount...\n");
+			while((ch1=getchar())!='\n' && ch1!=EOF);
     		free(new);
     		return res;
 		}
@@ -198,12 +213,15 @@ int createTransaction(CUST *ptr,CUST *custHead,TransType type)
 		float amount2;
 		new->type=WITHDRAWAL;
 		printf("Enter the Amount to be withdrawed:\n");
+
+		int ch2;
 		if(scanf("%f",&amount2)!=1){
     		printf("Invalid amount...\n");
+			while((ch2=getchar())!='\n' && ch2!=EOF);
     		free(new);
     		return res;
 		}
-		if(amount2<0 || amount2>MAX_TRANS_AMT){
+		if(amount2<=0 || amount2>MAX_TRANS_AMT){
 			fprintf(stderr,"Invalid amount...\n");
 			free(new);
 			new=NULL;
